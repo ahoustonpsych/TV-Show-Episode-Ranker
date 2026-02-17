@@ -1,0 +1,384 @@
+/* TV Episode Ranker — per-show color themes */
+
+/* Default / Friends: warm cream, coral accent (logo + Central Perk) */
+:root,
+.app[data-show="friends"] {
+  --bg: #f9f6f1;
+  --surface: #ffffff;
+  --surface-hover: #fefcf9;
+  --border: #e8e2da;
+  --border-strong: #d4ccc2;
+  --text: #2c2825;
+  --text-muted: #6b6360;
+  --accent: #c75b3a;
+  --accent-hover: #a84a2e;
+  --accent-soft: rgba(199, 91, 58, 0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(44, 40, 37, 0.06);
+  --shadow-hover: 0 4px 12px rgba(44, 40, 37, 0.08);
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+
+/* The Office: Dunder Mifflin blue, paper white, office grey */
+.app[data-show="the-office"] {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --surface-hover: #f8f9fc;
+  --border: #d1d8e4;
+  --border-strong: #a8b4c8;
+  --text: #2d3748;
+  --text-muted: #5a6578;
+  --accent: #3b5998;
+  --accent-hover: #2d4577;
+  --accent-soft: rgba(59, 89, 152, 0.12);
+  --shadow: 0 1px 3px rgba(45, 55, 72, 0.06);
+  --shadow-hover: 0 4px 12px rgba(45, 55, 72, 0.08);
+}
+
+/* Survivor: tropical green, sand, outdoor vibe */
+.app[data-show="survivor"] {
+  --bg: #f4f0e8;
+  --surface: #ffffff;
+  --surface-hover: #faf8f3;
+  --border: #ddd8cc;
+  --border-strong: #c4bcab;
+  --text: #2a332a;
+  --text-muted: #5c665c;
+  --accent: #1a7f37;
+  --accent-hover: #146329;
+  --accent-soft: rgba(26, 127, 55, 0.12);
+  --shadow: 0 1px 3px rgba(42, 51, 42, 0.06);
+  --shadow-hover: 0 4px 12px rgba(42, 51, 42, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.tagline {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  box-shadow: var(--shadow);
+}
+
+.nav-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.nav-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Views */
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+/* Rank view */
+.show-picker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.show-picker label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+#show-select {
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  min-width: 140px;
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-ghost {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-hover);
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
+
+.progress-bar {
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.comparisons-count {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.duel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 640px) {
+  .duel {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+}
+
+.episode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: var(--shadow);
+}
+
+.episode-card:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.episode-card:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.episode-season {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.episode-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+
+.episode-number {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .vs {
+    margin: 0.25rem 0;
+  }
+}
+
+.hint {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Breakdown view */
+.view-breakdown {
+  padding-top: 0.5rem;
+}
+
+.breakdown-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.breakdown-show label,
+.breakdown-filter label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.breakdown-show select,
+.breakdown-filter select {
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  min-width: 120px;
+  box-shadow: var(--shadow);
+}
+
+.breakdown-list-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  min-height: 200px;
+  box-shadow: var(--shadow);
+}
+
+.breakdown-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 2rem;
+  margin: 0;
+}
+
+.breakdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breakdown-item {
+  display: grid;
+  grid-template-columns: 2.5rem 4.5rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.65rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+.breakdown-item:last-child {
+  border-bottom: none;
+}
+
+.breakdown-item:hover {
+  background: var(--surface-hover);
+}
+
+.breakdown-rank {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.breakdown-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.breakdown-title {
+  font-weight: 500;
+  color: var(--text);
+}
